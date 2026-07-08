@@ -21,6 +21,7 @@ public class HealthComponent : MonoBehaviour, IDamageable
     bool isDead;
     bool isInvulnerable;
     float invulnerabilityTimer;
+    [SerializeField] Animator animator;
 
     public float CurrentHealth => currentHealth;
     public float MaxHealth => maxHealth;
@@ -84,6 +85,7 @@ public class HealthComponent : MonoBehaviour, IDamageable
 
     void Die()
     {
+        animator.SetTrigger("Death");
         isDead = true;
         OnDeath?.Invoke();
 
